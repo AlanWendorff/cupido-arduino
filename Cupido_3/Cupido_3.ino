@@ -1,7 +1,6 @@
 #include <Servo.h> // Incluimos la librería oficial
 #include <SoftwareSerial.h>
 
-int bandera = 0;
 char modo;
 
 // variables para los pines RX TX
@@ -254,11 +253,6 @@ void automatico (){
 void manual(){
 
   char lectura;
-  
-  if (bandera == 0){
-    frenar();
-    bandera ++;
-  }
 
   if (BTSerial.available()) {
    lectura = BTSerial.read();
